@@ -2,345 +2,503 @@
 <html lang="en">
 
 <!--
-  PUTROHRAMADHAN: salinan tampilan versi Canva dalam HTML dan CSS biasa
+  PUTROHRAMADHAN V2
+  Idenya: satu benang emas yang menggantung, menjahit, dan menenun
+  seluruh halaman, dari intro sampai outro.
 
-  Tulisan, foto, susunan, dan gerakannya mengikuti situs asli apa adanya,
-  termasuk salah ketiknya. Belum ada yang diperbaiki di sini.
+  css/style.css        : tata letak dan tulisan tiap adegan
+  css/interaktif.css   : kursor, sorot motif, kemunculan, foto besar
+  css/intro-outro.css  : pembuka dan penutup
 
-  Angka di style="--x --y --w --h" adalah posisi dan ukuran elemen di
-  kanvas 1366 x 768, persis seperti di Canva.
-  --iw --il --it   : lebar dan geseran foto di dalam bingkainya
-  --lama --tunda   : durasi dan jeda gerakan muncul
+  js/film.js     : cerita film pembuka 3D, dari pabrik sampai masuk toko
+  js/film/       : kamera dan efek, benda-benda, tempat-tempatnya
+  aset/film/     : tekstur dan foto cahaya untuk film itu
+  js/pustaka/    : three.js, mesin 3D untuk film pembuka
+  js/tenun.js    : pemutar pembuka, intro cadangan, dan outro
+  js/gulir.js    : guliran halus, dipakai semua adegan
+  js/hero.js     : empat foto yang menjadi kain
+  js/adegan.js   : About, galeri menyamping, tiga panel, video, klien
+  js/putaran.js  : panggung 3D New Collection
+  js/gerak.js    : anyaman antarbagian, ekor kursor, huruf judul
+  js/benang.js   : benang emas yang mengikuti guliran
+  js/main.js     : kursor, huruf, foto besar
 
-  Foto dan video masih diambil dari putrohramadhan.com. Sebelum situs lama
-  dimatikan atau diganti, pindahkan dulu semua file itu ke proyek ini.
+  Teksnya sama dengan situs asli. Foto dan video masih diambil dari
+  putrohramadhan.com. Satu foto hero yang kembar diganti dengan foto
+  lain dari Our Design.
 -->
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
   <title>putrohramadhan</title>
   <link rel="icon" href="https://putrohramadhan.com/_assets/images/272c2be9b508cec337239356f2b105a1.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/interaktif.css">
+  <link rel="stylesheet" href="css/intro-outro.css">
+  <script src="js/tenun.js" defer></script>
+  <script src="js/gulir.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/adegan.js" defer></script>
+  <script src="js/putaran.js" defer></script>
+  <script src="js/gerak.js" defer></script>
+  <script src="js/benang.js" defer></script>
 </head>
 
 <body>
-  <main>
+  <!-- INTRO: diatur js/tenun.js dan css/intro-outro.css -->
+  <noscript><style>.intro { display: none; }</style></noscript>
+  <div class="intro">
+    <canvas aria-hidden="true"></canvas>
+    <div class="intro-merek" aria-hidden="true">
+      <img class="intro-lambang" src="https://putrohramadhan.com/_assets/media/d31f75f8b68b8505b672841ac2a2a07f.png" width="800" height="800" alt="">
+      <span class="intro-nama"><img src="https://putrohramadhan.com/_assets/media/d979567adcaf6c9fb7bb8a7657a17dca.png" width="800" height="114" alt=""></span>
+    </div>
+    <button type="button" class="intro-lewati">Skip</button>
+  </div>
 
-    <!-- 1. HERO -->
-    <section class="lembar hero">
-      <img class="taruh" style="--x:28;--y:32;--w:97" src="https://putrohramadhan.com/_assets/media/e0de32c18a3e2f6fd725a1818dad5c52.png" width="800" height="738" alt="">
-      <img class="taruh" style="--x:114;--y:55;--w:301" src="https://putrohramadhan.com/_assets/media/ade61b1f2e473dfddbde6592076a3b2f.png" width="800" height="114" alt="PutrohRamadhan">
-      <a class="taruh menu-koleksi" data-gerak="bawah" style="--x:818;--y:75;--w:209;--lama:1.35s" href="#page-0"><em>New</em> Collection</a>
-      <a class="taruh menu-kontak" style="--x:1054;--y:58;--w:262;--h:68" href="#page-1"><span>Contact us</span></a>
-      <ul>
-        <li class="taruh" data-gerak="pudar" style="--x:49.0;--y:330;--w:305.6;--h:402;--iw:305.6;--it:-3;--lama:2.38s">
-          <img src="https://putrohramadhan.com/_assets/media/298c6f03d7e7a7543abc950f6696d657.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/298c6f03d7e7a7543abc950f6696d657.jpg 600w, https://putrohramadhan.com/_assets/media/b1e9a4ff107545d7bf64d0bdb4ecbb52.jpg 1080w"
-            sizes="22vw" width="1080" height="1440" alt="Long navy coat with white embroidery at the hem and a denim bag">
+  <header class="kepala">
+    <a class="logo" href="#top" aria-label="PutrohRamadhan">
+      <img src="https://putrohramadhan.com/_assets/media/d31f75f8b68b8505b672841ac2a2a07f.png" width="800" height="800" alt="">
+      <img src="https://putrohramadhan.com/_assets/media/d979567adcaf6c9fb7bb8a7657a17dca.png" width="800" height="114" alt="">
+    </a>
+    <nav aria-label="Main">
+      <a class="menu-koleksi" href="#new-collection"><em>New</em> Collection</a>
+      <a class="menu-kontak" href="#contact">Contact us</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. HERO: canvas menggambar foto-foto di bawahnya sebagai kain -->
+    <section class="hero">
+      <div class="panggung gelap">
+      <div class="about-bunga" aria-hidden="true"></div>
+      <canvas class="hero-kain" aria-hidden="true"></canvas>
+      <ul class="foto hero-foto">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/b1e9a4ff107545d7bf64d0bdb4ecbb52.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/298c6f03d7e7a7543abc950f6696d657.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/298c6f03d7e7a7543abc950f6696d657.jpg 600w, https://putrohramadhan.com/_assets/media/b1e9a4ff107545d7bf64d0bdb4ecbb52.jpg 1080w"
+              sizes="(min-width: 800px) 30vw, 50vw" width="1080" height="1440" alt="Long navy coat with white embroidery at the hem and a denim bag">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:369.6;--y:330;--w:305.6;--h:402;--iw:305.6;--it:-3;--lama:2.38s">
-          <img src="https://putrohramadhan.com/_assets/media/6b578bedc3a28e35235962013e5818a7.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/6b578bedc3a28e35235962013e5818a7.jpg 600w, https://putrohramadhan.com/_assets/media/a023ec69aa01fd923f59b4b4d59df3f5.jpg 1080w"
-            sizes="22vw" width="1080" height="1440" alt="Olive patterned jacket with a flared denim skirt">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/a023ec69aa01fd923f59b4b4d59df3f5.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/6b578bedc3a28e35235962013e5818a7.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/6b578bedc3a28e35235962013e5818a7.jpg 600w, https://putrohramadhan.com/_assets/media/a023ec69aa01fd923f59b4b4d59df3f5.jpg 1080w"
+              sizes="(min-width: 800px) 30vw, 50vw" width="1080" height="1440" alt="Olive patterned jacket with a flared denim skirt">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:690.1;--y:330;--w:305.6;--h:402;--iw:305.6;--it:-3;--lama:2.38s">
-          <img src="https://putrohramadhan.com/_assets/media/60c9e15d44aaa60dd16f6689b0ce61f7.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/60c9e15d44aaa60dd16f6689b0ce61f7.jpg 600w, https://putrohramadhan.com/_assets/media/e06724e724f1899738964771471ad6a5.jpg 1080w"
-            sizes="22vw" width="1080" height="1439" alt="Lime green patterned jacket worn with blue shorts">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/e06724e724f1899738964771471ad6a5.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/60c9e15d44aaa60dd16f6689b0ce61f7.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/60c9e15d44aaa60dd16f6689b0ce61f7.jpg 600w, https://putrohramadhan.com/_assets/media/e06724e724f1899738964771471ad6a5.jpg 1080w"
+              sizes="(min-width: 800px) 30vw, 50vw" width="1080" height="1439" alt="Lime green patterned jacket worn with blue shorts">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:1010.7;--y:330;--w:305.6;--h:402;--iw:305.6;--it:-3;--lama:2.38s">
-          <img src="https://putrohramadhan.com/_assets/media/6b578bedc3a28e35235962013e5818a7.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/6b578bedc3a28e35235962013e5818a7.jpg 600w, https://putrohramadhan.com/_assets/media/a023ec69aa01fd923f59b4b4d59df3f5.jpg 1080w"
-            sizes="22vw" width="1080" height="1440" alt="Olive patterned jacket with a flared denim skirt">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/5872f52f37453f51ae17801bd88d68ae.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/430d150274e9d25291f5cc41cec9bf0e.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/430d150274e9d25291f5cc41cec9bf0e.jpg 600w, https://putrohramadhan.com/_assets/media/5872f52f37453f51ae17801bd88d68ae.jpg 1080w"
+              sizes="(min-width: 800px) 30vw, 50vw" width="1080" height="1440" alt="Navy and white patterned jacket with patterned denim trousers">
+          </a>
         </li>
       </ul>
+      <img class="hero-nama" src="https://putrohramadhan.com/_assets/media/30a62b98c5393389c9d9885633c07594.png" width="2400" height="343" alt="PutrohRamadhan">
+      </div>
     </section>
 
-    <!-- 2. ABOUT -->
-    <section class="lembar gelap lanjutan">
-      <h2 class="taruh judul-about" data-gerak="bawah" style="--x:70;--y:172;--lama:1.35s">About</h2>
-      <img class="taruh" style="--x:70;--y:236;--w:389" src="https://putrohramadhan.com/_assets/media/d979567adcaf6c9fb7bb8a7657a17dca.png" width="800" height="114" alt="PutrohRamadhan" loading="lazy">
-      <p class="taruh" style="--x:77;--y:371">PutrohRamadhan<br>
-        Is distinguished women&rsquo;s fashion brand, that<br>
-        takes pride in showcasing the exquisite<br>
-        diversitu of indonesian textiles</p>
-      <p class="taruh" style="--x:683;--y:531">Our brand is defined by a unique fusion of<br>
-        strenght and femininity in design, at the heart<br>
-        of our mission lies a deep commitment to the<br>
-        preservation of indonesia&rsquo;s rich textile heritage<br>
-        through an ethical creative process.</p>
+    <!-- 2. ABOUT: berhenti di layar sementara katanya menyala -->
+    <section id="about" class="about gelap">
+      <div class="panggung">
+        <div class="about-bunga" aria-hidden="true"></div>
+        <h2>About</h2>
+        <p>PutrohRamadhan<br>
+          Is distinguished women&rsquo;s fashion brand, that takes pride in showcasing the exquisite diversitu of indonesian textiles</p>
+        <p>Our brand is defined by a unique fusion of strenght and femininity in design, at the heart of our mission lies a deep commitment to the preservation of indonesia&rsquo;s rich textile heritage through an ethical creative process.</p>
+      </div>
     </section>
 
-    <!-- 3. OUR DESIGN -->
-    <section class="lembar terang">
-      <h2 class="taruh" data-gerak="atas" style="--x:77;--y:77;--lama:1.14s">Our <em>Design</em></h2>
-      <img class="taruh" style="--x:932;--y:102;--w:358" src="https://putrohramadhan.com/_assets/media/ade61b1f2e473dfddbde6592076a3b2f.png" width="800" height="114" alt="" loading="lazy">
-      <ul>
-        <li class="taruh" data-gerak="pudar" style="--x:77;--y:326;--w:113;--h:155;--iw:116;--il:-1;--lama:1.85s;--tunda:0.12s">
-          <img src="https://putrohramadhan.com/_assets/media/6b578bedc3a28e35235962013e5818a7.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/6b578bedc3a28e35235962013e5818a7.jpg 600w, https://putrohramadhan.com/_assets/media/a023ec69aa01fd923f59b4b4d59df3f5.jpg 1080w"
-            sizes="8vw" width="1080" height="1440" alt="Olive patterned jacket with a flared denim skirt" loading="lazy">
+    <!-- 3. OUR DESIGN: digulir ke bawah, bergerak ke samping -->
+    <section id="design" class="design terang">
+      <div class="panggung">
+        <div class="rel">
+          <div class="design-judul">
+            <h2>Our <em>Design</em></h2>
+            <img class="nama" src="https://putrohramadhan.com/_assets/media/ade61b1f2e473dfddbde6592076a3b2f.png" width="800" height="114" alt="PutrohRamadhan" loading="lazy">
+          </div>
+          <ul class="foto design-foto">
+        <li class="tinggi">
+          <a href="https://putrohramadhan.com/_assets/media/a023ec69aa01fd923f59b4b4d59df3f5.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/6b578bedc3a28e35235962013e5818a7.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/6b578bedc3a28e35235962013e5818a7.jpg 600w, https://putrohramadhan.com/_assets/media/a023ec69aa01fd923f59b4b4d59df3f5.jpg 1080w"
+              sizes="(min-width: 800px) 40vw, 80vw" width="1080" height="1440" alt="Olive patterned jacket with a flared denim skirt" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:213;--y:327;--w:252;--h:155;--iw:252;--it:-59;--lama:1.85s;--tunda:0.31s">
-          <img src="https://putrohramadhan.com/_assets/media/60c9e15d44aaa60dd16f6689b0ce61f7.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/60c9e15d44aaa60dd16f6689b0ce61f7.jpg 600w, https://putrohramadhan.com/_assets/media/e06724e724f1899738964771471ad6a5.jpg 1080w"
-            sizes="18vw" width="1080" height="1439" alt="Lime green patterned jacket worn with blue shorts" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/e06724e724f1899738964771471ad6a5.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/60c9e15d44aaa60dd16f6689b0ce61f7.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/60c9e15d44aaa60dd16f6689b0ce61f7.jpg 600w, https://putrohramadhan.com/_assets/media/e06724e724f1899738964771471ad6a5.jpg 1080w"
+              sizes="(min-width: 800px) 40vw, 80vw" width="1080" height="1439" alt="Lime green patterned jacket worn with blue shorts" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:77;--y:501;--w:174;--h:267;--iw:200;--il:-13;--lama:1.85s;--tunda:0.5s">
-          <img src="https://putrohramadhan.com/_assets/media/49dc0bf30f08ec6dbcfe16ba1afcd369.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/49dc0bf30f08ec6dbcfe16ba1afcd369.jpg 600w, https://putrohramadhan.com/_assets/media/176211a610eec972c3fee3f57aebb1dd.jpg 1080w"
-            sizes="15vw" width="1080" height="1440" alt="Lime green jacket with patterned trousers, full length" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/176211a610eec972c3fee3f57aebb1dd.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/49dc0bf30f08ec6dbcfe16ba1afcd369.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/49dc0bf30f08ec6dbcfe16ba1afcd369.jpg 600w, https://putrohramadhan.com/_assets/media/176211a610eec972c3fee3f57aebb1dd.jpg 1080w"
+              sizes="(min-width: 800px) 40vw, 80vw" width="1080" height="1440" alt="Lime green jacket with patterned trousers, full length" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:275;--y:502;--w:190;--h:266;--iw:200;--il:-5;--lama:1.85s;--tunda:0.56s">
-          <img src="https://putrohramadhan.com/_assets/media/71ae8612942d433f84203d3a994feba3.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/71ae8612942d433f84203d3a994feba3.jpg 600w, https://putrohramadhan.com/_assets/media/450246e2102ffe3d4840cb4b6d3bfaec.jpg 1080w"
-            sizes="15vw" width="1080" height="1440" alt="Brown patterned jacket with a two-tone denim skirt" loading="lazy">
+        <li class="tinggi">
+          <a href="https://putrohramadhan.com/_assets/media/450246e2102ffe3d4840cb4b6d3bfaec.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/71ae8612942d433f84203d3a994feba3.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/71ae8612942d433f84203d3a994feba3.jpg 600w, https://putrohramadhan.com/_assets/media/450246e2102ffe3d4840cb4b6d3bfaec.jpg 1080w"
+              sizes="(min-width: 800px) 40vw, 80vw" width="1080" height="1440" alt="Brown patterned jacket with a two-tone denim skirt" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:488;--y:326;--w:190;--h:266;--iw:200;--il:-5;--lama:1.85s;--tunda:0.19s">
-          <img src="https://putrohramadhan.com/_assets/media/8c371bcb2fb5abd3f5ce879227e5583e.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/8c371bcb2fb5abd3f5ce879227e5583e.jpg 600w, https://putrohramadhan.com/_assets/media/66969bf5e12cd42f1d2f1e072effb150.jpg 1080w"
-            sizes="15vw" width="1080" height="1440" alt="Cream cropped jacket with a denim skirt and denim bag" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/66969bf5e12cd42f1d2f1e072effb150.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/8c371bcb2fb5abd3f5ce879227e5583e.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/8c371bcb2fb5abd3f5ce879227e5583e.jpg 600w, https://putrohramadhan.com/_assets/media/66969bf5e12cd42f1d2f1e072effb150.jpg 1080w"
+              sizes="(min-width: 800px) 40vw, 80vw" width="1080" height="1440" alt="Cream cropped jacket with a denim skirt and denim bag" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:702;--y:326;--w:174;--h:266;--iw:200;--il:-13;--lama:1.85s;--tunda:0.25s">
-          <img src="https://putrohramadhan.com/_assets/media/430d150274e9d25291f5cc41cec9bf0e.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/430d150274e9d25291f5cc41cec9bf0e.jpg 600w, https://putrohramadhan.com/_assets/media/5872f52f37453f51ae17801bd88d68ae.jpg 1080w"
-            sizes="15vw" width="1080" height="1440" alt="Navy and white patterned jacket with patterned denim trousers" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/5872f52f37453f51ae17801bd88d68ae.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/430d150274e9d25291f5cc41cec9bf0e.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/430d150274e9d25291f5cc41cec9bf0e.jpg 600w, https://putrohramadhan.com/_assets/media/5872f52f37453f51ae17801bd88d68ae.jpg 1080w"
+              sizes="(min-width: 800px) 40vw, 80vw" width="1080" height="1440" alt="Navy and white patterned jacket with patterned denim trousers" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:488;--y:611;--w:252;--h:157;--iw:252;--it:-40;--lama:1.85s;--tunda:0.68s">
-          <img src="https://putrohramadhan.com/_assets/media/a0cd1a6bad9fc27e1a9ad94d02c1b02c.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/a0cd1a6bad9fc27e1a9ad94d02c1b02c.jpg 533w, https://putrohramadhan.com/_assets/media/24af0738ee43c470b44aa90cc26e4fc4.jpg 1600w"
-            sizes="18vw" width="1600" height="2400" alt="Belted cream patterned jacket with blue patterned trousers" loading="lazy">
+        <li class="tinggi">
+          <a href="https://putrohramadhan.com/_assets/media/24af0738ee43c470b44aa90cc26e4fc4.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/a0cd1a6bad9fc27e1a9ad94d02c1b02c.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/a0cd1a6bad9fc27e1a9ad94d02c1b02c.jpg 533w, https://putrohramadhan.com/_assets/media/24af0738ee43c470b44aa90cc26e4fc4.jpg 1600w"
+              sizes="(min-width: 800px) 40vw, 80vw" width="1600" height="2400" alt="Belted cream patterned jacket with blue patterned trousers" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:764;--y:610;--w:113;--h:158;--iw:142;--il:-19;--it:-30;--lama:1.85s;--tunda:0.62s">
-          <img src="https://putrohramadhan.com/_assets/media/76ce6296270c695514a4406f4d415d54.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/76ce6296270c695514a4406f4d415d54.jpg 600w, https://putrohramadhan.com/_assets/media/f96d4581e2413ec7ccbaeeff0e2ba25f.jpg 1080w"
-            sizes="10vw" width="1080" height="1440" alt="Light denim peplum jacket with a dark denim skirt and bag" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/f96d4581e2413ec7ccbaeeff0e2ba25f.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/76ce6296270c695514a4406f4d415d54.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/76ce6296270c695514a4406f4d415d54.jpg 600w, https://putrohramadhan.com/_assets/media/f96d4581e2413ec7ccbaeeff0e2ba25f.jpg 1080w"
+              sizes="(min-width: 800px) 40vw, 80vw" width="1080" height="1440" alt="Light denim peplum jacket with a dark denim skirt and bag" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:901;--y:324;--w:113;--h:155;--iw:116;--il:-1;--lama:1.85s">
-          <img src="https://putrohramadhan.com/_assets/media/3f28592cef94eca78fc9525efc3efd16.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/3f28592cef94eca78fc9525efc3efd16.jpg 600w, https://putrohramadhan.com/_assets/media/3fa748f89e681f2eb4f68c265b382d89.jpg 1080w"
-            sizes="8vw" width="1080" height="1440" alt="Long lime green jacket over patterned blue trousers" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/3fa748f89e681f2eb4f68c265b382d89.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/3f28592cef94eca78fc9525efc3efd16.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/3f28592cef94eca78fc9525efc3efd16.jpg 600w, https://putrohramadhan.com/_assets/media/3fa748f89e681f2eb4f68c265b382d89.jpg 1080w"
+              sizes="(min-width: 800px) 40vw, 80vw" width="1080" height="1440" alt="Long lime green jacket over patterned blue trousers" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:1038;--y:325;--w:252;--h:155;--iw:252;--it:-34;--lama:1.85s;--tunda:0.06s">
-          <img src="https://putrohramadhan.com/_assets/media/c2c847211853a8bcfb27079cbe669809.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/c2c847211853a8bcfb27079cbe669809.jpg 600w, https://putrohramadhan.com/_assets/media/0f4d59486fc89e726f4c57b25723b6a6.jpg 1080w"
-            sizes="18vw" width="1080" height="1440" alt="Short purple patterned jacket with a denim skirt" loading="lazy">
+        <li class="tinggi">
+          <a href="https://putrohramadhan.com/_assets/media/0f4d59486fc89e726f4c57b25723b6a6.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/c2c847211853a8bcfb27079cbe669809.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/c2c847211853a8bcfb27079cbe669809.jpg 600w, https://putrohramadhan.com/_assets/media/0f4d59486fc89e726f4c57b25723b6a6.jpg 1080w"
+              sizes="(min-width: 800px) 40vw, 80vw" width="1080" height="1440" alt="Short purple patterned jacket with a denim skirt" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:901;--y:498;--w:174;--h:270;--iw:217;--il:-22;--lama:1.85s;--tunda:0.37s">
-          <img src="https://putrohramadhan.com/_assets/media/fd3a8ba20aed66a5b73f5ec919409e81.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/fd3a8ba20aed66a5b73f5ec919409e81.jpg 643w, https://putrohramadhan.com/_assets/media/d1bc799ae825442bc1234f22d0aae2b6.jpg 1080w"
-            sizes="16vw" width="1080" height="1343" alt="Short blue and white patterned jacket with dark patterned trousers" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/d1bc799ae825442bc1234f22d0aae2b6.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/fd3a8ba20aed66a5b73f5ec919409e81.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/fd3a8ba20aed66a5b73f5ec919409e81.jpg 643w, https://putrohramadhan.com/_assets/media/d1bc799ae825442bc1234f22d0aae2b6.jpg 1080w"
+              sizes="(min-width: 800px) 40vw, 80vw" width="1080" height="1343" alt="Short blue and white patterned jacket with dark patterned trousers" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:1099;--y:499;--w:190;--h:269;--iw:190;--it:-8;--lama:1.85s;--tunda:0.43s">
-          <img src="https://putrohramadhan.com/_assets/media/d5bf2624540a68de53c73d99fa2205c9.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/d5bf2624540a68de53c73d99fa2205c9.jpg 533w, https://putrohramadhan.com/_assets/media/c0869fcdd0571594488cad815c45dee5.jpg 1600w"
-            sizes="14vw" width="1600" height="2400" alt="Dark red patterned jacket over a sheer white dress" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/c0869fcdd0571594488cad815c45dee5.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/d5bf2624540a68de53c73d99fa2205c9.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/d5bf2624540a68de53c73d99fa2205c9.jpg 533w, https://putrohramadhan.com/_assets/media/c0869fcdd0571594488cad815c45dee5.jpg 1600w"
+              sizes="(min-width: 800px) 40vw, 80vw" width="1600" height="2400" alt="Dark red patterned jacket over a sheer white dress" loading="lazy">
+          </a>
         </li>
-      </ul>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <!-- 4. TIGA FOTO BESAR -->
-    <section class="lembar terang lanjutan">
-      <ul>
-        <li class="taruh" data-gerak="kiri" style="--x:77;--y:84;--w:374;--h:468;--iw:374;--it:-15;--lama:1.06s;--tunda:0.11s">
-          <img src="https://putrohramadhan.com/_assets/media/728086942b0e0a9c8da82eea455c14bd.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/728086942b0e0a9c8da82eea455c14bd.jpg 601w, https://putrohramadhan.com/_assets/media/17f61ee2639bd05bd1d5eab30efa85c8.jpg 1080w"
-            sizes="27vw" width="1080" height="1436" alt="Client in a dark green patterned jacket with white lace" loading="lazy">
+    <!-- 4. TIGA PANEL -->
+    <section class="tiga gelap">
+      <div class="panggung">
+        <ul class="foto tiga-foto">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/17f61ee2639bd05bd1d5eab30efa85c8.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/728086942b0e0a9c8da82eea455c14bd.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/728086942b0e0a9c8da82eea455c14bd.jpg 601w, https://putrohramadhan.com/_assets/media/17f61ee2639bd05bd1d5eab30efa85c8.jpg 1080w"
+              sizes="(min-width: 800px) 45vw, 100vw" width="1080" height="1436" alt="Client in a dark green patterned jacket with white lace" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="kiri" style="--x:496;--y:84;--w:374;--h:468;--iw:374;--lama:1.06s;--tunda:0.28s">
-          <img src="https://putrohramadhan.com/_assets/media/bff775ecced7be9d701bc3ba4a75b5a2.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/bff775ecced7be9d701bc3ba4a75b5a2.jpg 640w, https://putrohramadhan.com/_assets/media/7a701a7d12beb3e58134b370cc1bc825.jpg 1080w"
-            sizes="27vw" width="1080" height="1350" alt="Client in a cream jacket with brown patterned trim" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/7a701a7d12beb3e58134b370cc1bc825.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/bff775ecced7be9d701bc3ba4a75b5a2.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/bff775ecced7be9d701bc3ba4a75b5a2.jpg 640w, https://putrohramadhan.com/_assets/media/7a701a7d12beb3e58134b370cc1bc825.jpg 1080w"
+              sizes="(min-width: 800px) 45vw, 100vw" width="1080" height="1350" alt="Client in a cream jacket with brown patterned trim" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="kiri" style="--x:915;--y:84;--w:374;--h:468;--iw:374;--lama:1.06s;--tunda:0.46s">
-          <img src="https://putrohramadhan.com/_assets/media/bc7a976b61ff308d4bb5ce8d84539594.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/bc7a976b61ff308d4bb5ce8d84539594.jpg 640w, https://putrohramadhan.com/_assets/media/c4bbd126bc97c3cec1cd0b35bfa6d4ec.jpg 1080w"
-            sizes="27vw" width="1080" height="1350" alt="Client in a cream jacket with brown patterned trim and flower hairpiece" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/c4bbd126bc97c3cec1cd0b35bfa6d4ec.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/bc7a976b61ff308d4bb5ce8d84539594.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/bc7a976b61ff308d4bb5ce8d84539594.jpg 640w, https://putrohramadhan.com/_assets/media/c4bbd126bc97c3cec1cd0b35bfa6d4ec.jpg 1080w"
+              sizes="(min-width: 800px) 45vw, 100vw" width="1080" height="1350" alt="Client in a cream jacket with brown patterned trim and flower hairpiece" loading="lazy">
+          </a>
         </li>
-      </ul>
-      <img class="taruh" style="--x:654;--y:679;--w:57" src="https://putrohramadhan.com/_assets/media/e0de32c18a3e2f6fd725a1818dad5c52.png" width="800" height="738" alt="" loading="lazy">
+        </ul>
+        <img class="lambang" src="https://putrohramadhan.com/_assets/media/d31f75f8b68b8505b672841ac2a2a07f.png" width="800" height="800" alt="" loading="lazy">
+      </div>
     </section>
 
     <!-- 5. NEW COLLECTION -->
-    <section id="page-0" class="lembar gelap">
-      <h2 class="taruh" data-gerak="atas" style="--x:77;--y:77;--lama:1.14s"><em>New</em> Collection</h2>
-      <img class="taruh" style="--x:932;--y:102;--w:358" src="https://putrohramadhan.com/_assets/media/d979567adcaf6c9fb7bb8a7657a17dca.png" width="800" height="114" alt="" loading="lazy">
-      <ul>
-        <li class="taruh" data-gerak="pudar" style="--x:77;--y:205;--w:174;--h:267;--iw:178;--il:-2;--lama:1.85s">
-          <img src="https://putrohramadhan.com/_assets/media/2217786753cd8f29a7fe68a588a53d78.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/2217786753cd8f29a7fe68a588a53d78.jpg 533w, https://putrohramadhan.com/_assets/media/bdee22b6b8fe6554654a6c66eaf60d90.jpg 1600w"
-            sizes="13vw" width="1600" height="2400" alt="Belted light denim peplum jacket with a denim bag" loading="lazy">
+    <section id="new-collection" class="koleksi gelap">
+      <h2><em>New</em> Collection</h2>
+      <div class="putaran">
+        <ul class="foto cincin">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/bdee22b6b8fe6554654a6c66eaf60d90.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/2217786753cd8f29a7fe68a588a53d78.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/2217786753cd8f29a7fe68a588a53d78.jpg 533w, https://putrohramadhan.com/_assets/media/bdee22b6b8fe6554654a6c66eaf60d90.jpg 1600w"
+              sizes="(min-width: 800px) 24vw, 56vw" width="1600" height="2400" alt="Belted light denim peplum jacket with a denim bag" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:274;--y:207;--w:190;--h:266;--iw:190;--it:-10;--lama:1.85s;--tunda:0.19s">
-          <img src="https://putrohramadhan.com/_assets/media/16c3f869510278a98e482887319422e3.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/16c3f869510278a98e482887319422e3.jpg 533w, https://putrohramadhan.com/_assets/media/89b823778d44d17718028950c84427e2.jpg 1599w"
-            sizes="14vw" width="1599" height="2400" alt="Dark patterned jacket with wide blue denim trousers" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/89b823778d44d17718028950c84427e2.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/16c3f869510278a98e482887319422e3.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/16c3f869510278a98e482887319422e3.jpg 533w, https://putrohramadhan.com/_assets/media/89b823778d44d17718028950c84427e2.jpg 1599w"
+              sizes="(min-width: 800px) 24vw, 56vw" width="1599" height="2400" alt="Dark patterned jacket with wide blue denim trousers" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:487;--y:207;--w:190;--h:266;--iw:190;--it:-10;--lama:1.85s;--tunda:0.25s">
-          <img src="https://putrohramadhan.com/_assets/media/b0a76e3796dc33ce425937b7060e96ac.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/b0a76e3796dc33ce425937b7060e96ac.jpg 533w, https://putrohramadhan.com/_assets/media/1dada3451f00d3b376c0cdd70967b32a.jpg 1600w"
-            sizes="14vw" width="1600" height="2400" alt="Pink patterned jacket with a blue denim skirt" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/1dada3451f00d3b376c0cdd70967b32a.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/b0a76e3796dc33ce425937b7060e96ac.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/b0a76e3796dc33ce425937b7060e96ac.jpg 533w, https://putrohramadhan.com/_assets/media/1dada3451f00d3b376c0cdd70967b32a.jpg 1600w"
+              sizes="(min-width: 800px) 24vw, 56vw" width="1600" height="2400" alt="Pink patterned jacket with a blue denim skirt" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:700;--y:208;--w:190;--h:266;--iw:190;--it:-10;--lama:1.85s;--tunda:0.31s">
-          <img src="https://putrohramadhan.com/_assets/media/c5ee6be45dfedcf093da84150dd784f6.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/c5ee6be45dfedcf093da84150dd784f6.jpg 533w, https://putrohramadhan.com/_assets/media/885159a5157de03a906921ccb4347dcf.jpg 1600w"
-            sizes="14vw" width="1600" height="2400" alt="Lime green jacket with striped blue shorts" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/885159a5157de03a906921ccb4347dcf.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/c5ee6be45dfedcf093da84150dd784f6.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/c5ee6be45dfedcf093da84150dd784f6.jpg 533w, https://putrohramadhan.com/_assets/media/885159a5157de03a906921ccb4347dcf.jpg 1600w"
+              sizes="(min-width: 800px) 24vw, 56vw" width="1600" height="2400" alt="Lime green jacket with striped blue shorts" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:913;--y:206;--w:174;--h:266;--iw:178;--il:-2;--lama:1.85s;--tunda:0.06s">
-          <img src="https://putrohramadhan.com/_assets/media/42fc6cf5e9d3dfe853e88b74c785017f.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/42fc6cf5e9d3dfe853e88b74c785017f.jpg 533w, https://putrohramadhan.com/_assets/media/b20072dde9f7e96a5f69b2590825e800.jpg 1600w"
-            sizes="13vw" width="1600" height="2400" alt="Light denim peplum jacket with a long dark denim skirt" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/b20072dde9f7e96a5f69b2590825e800.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/42fc6cf5e9d3dfe853e88b74c785017f.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/42fc6cf5e9d3dfe853e88b74c785017f.jpg 533w, https://putrohramadhan.com/_assets/media/b20072dde9f7e96a5f69b2590825e800.jpg 1600w"
+              sizes="(min-width: 800px) 24vw, 56vw" width="1600" height="2400" alt="Light denim peplum jacket with a long dark denim skirt" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:1110;--y:206;--w:174;--h:267;--iw:178;--il:-2;--lama:1.85s;--tunda:0.12s">
-          <img src="https://putrohramadhan.com/_assets/media/940785b6787a0db6d06f96e5f184b307.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/940785b6787a0db6d06f96e5f184b307.jpg 533w, https://putrohramadhan.com/_assets/media/a12792803946fda2045b45f58c4c8109.jpg 1599w"
-            sizes="13vw" width="1599" height="2400" alt="Green checked jacket with denim trousers" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/a12792803946fda2045b45f58c4c8109.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/940785b6787a0db6d06f96e5f184b307.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/940785b6787a0db6d06f96e5f184b307.jpg 533w, https://putrohramadhan.com/_assets/media/a12792803946fda2045b45f58c4c8109.jpg 1599w"
+              sizes="(min-width: 800px) 24vw, 56vw" width="1599" height="2400" alt="Green checked jacket with denim trousers" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:79;--y:500;--w:174;--h:267;--iw:178;--il:-2;--lama:1.85s;--tunda:0.37s">
-          <img src="https://putrohramadhan.com/_assets/media/e78ee9361358e6c6b349d81093c2a4ca.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/e78ee9361358e6c6b349d81093c2a4ca.jpg 533w, https://putrohramadhan.com/_assets/media/f030e4a01193526dd6a62e2cbf919991.jpg 1600w"
-            sizes="13vw" width="1600" height="2400" alt="Brown patterned jacket with a two-tone denim skirt, full length" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/f030e4a01193526dd6a62e2cbf919991.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/e78ee9361358e6c6b349d81093c2a4ca.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/e78ee9361358e6c6b349d81093c2a4ca.jpg 533w, https://putrohramadhan.com/_assets/media/f030e4a01193526dd6a62e2cbf919991.jpg 1600w"
+              sizes="(min-width: 800px) 24vw, 56vw" width="1600" height="2400" alt="Brown patterned jacket with a two-tone denim skirt, full length" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:276;--y:503;--w:190;--h:266;--iw:190;--it:-10;--lama:1.85s;--tunda:0.62s">
-          <img src="https://putrohramadhan.com/_assets/media/68547a25a65b5da0e6f4b5b8e098861a.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/68547a25a65b5da0e6f4b5b8e098861a.jpg 533w, https://putrohramadhan.com/_assets/media/0a5139303b13277925ee16be5fcaa00a.jpg 1600w"
-            sizes="14vw" width="1600" height="2400" alt="White blouse with a blue patterned skirt" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/0a5139303b13277925ee16be5fcaa00a.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/68547a25a65b5da0e6f4b5b8e098861a.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/68547a25a65b5da0e6f4b5b8e098861a.jpg 533w, https://putrohramadhan.com/_assets/media/0a5139303b13277925ee16be5fcaa00a.jpg 1600w"
+              sizes="(min-width: 800px) 24vw, 56vw" width="1600" height="2400" alt="White blouse with a blue patterned skirt" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:489;--y:502;--w:190;--h:266;--iw:190;--it:-10;--lama:1.85s;--tunda:0.56s">
-          <img src="https://putrohramadhan.com/_assets/media/a0cd1a6bad9fc27e1a9ad94d02c1b02c.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/a0cd1a6bad9fc27e1a9ad94d02c1b02c.jpg 533w, https://putrohramadhan.com/_assets/media/24af0738ee43c470b44aa90cc26e4fc4.jpg 1600w"
-            sizes="14vw" width="1600" height="2400" alt="Belted cream patterned jacket with blue patterned trousers" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/24af0738ee43c470b44aa90cc26e4fc4.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/a0cd1a6bad9fc27e1a9ad94d02c1b02c.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/a0cd1a6bad9fc27e1a9ad94d02c1b02c.jpg 533w, https://putrohramadhan.com/_assets/media/24af0738ee43c470b44aa90cc26e4fc4.jpg 1600w"
+              sizes="(min-width: 800px) 24vw, 56vw" width="1600" height="2400" alt="Belted cream patterned jacket with blue patterned trousers" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:702;--y:503;--w:190;--h:266;--iw:190;--it:-10;--lama:1.85s;--tunda:0.68s">
-          <img src="https://putrohramadhan.com/_assets/media/c0fea16d67abe341da2725d8af9152b9.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/c0fea16d67abe341da2725d8af9152b9.jpg 533w, https://putrohramadhan.com/_assets/media/542bf4ef6247e347724dac5817a2fd04.jpg 1600w"
-            sizes="14vw" width="1600" height="2400" alt="Long navy coat with white embroidery and a denim bag" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/542bf4ef6247e347724dac5817a2fd04.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/c0fea16d67abe341da2725d8af9152b9.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/c0fea16d67abe341da2725d8af9152b9.jpg 533w, https://putrohramadhan.com/_assets/media/542bf4ef6247e347724dac5817a2fd04.jpg 1600w"
+              sizes="(min-width: 800px) 24vw, 56vw" width="1600" height="2400" alt="Long navy coat with white embroidery and a denim bag" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:915;--y:501;--w:174;--h:266;--iw:219;--il:-32;--it:-48;--lama:1.85s;--tunda:0.43s">
-          <img src="https://putrohramadhan.com/_assets/media/559a0227e7cdd01b132eac340e818e8b.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/559a0227e7cdd01b132eac340e818e8b.jpg 533w, https://putrohramadhan.com/_assets/media/9ab913ae3428e08c4d4f406ed6adec6d.jpg 1600w"
-            sizes="16vw" width="1600" height="2400" alt="Navy and white patterned jacket with blue trousers, full length" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/9ab913ae3428e08c4d4f406ed6adec6d.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/559a0227e7cdd01b132eac340e818e8b.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/559a0227e7cdd01b132eac340e818e8b.jpg 533w, https://putrohramadhan.com/_assets/media/9ab913ae3428e08c4d4f406ed6adec6d.jpg 1600w"
+              sizes="(min-width: 800px) 24vw, 56vw" width="1600" height="2400" alt="Navy and white patterned jacket with blue trousers, full length" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="pudar" style="--x:1113;--y:501;--w:174;--h:267;--iw:234;--il:-25;--it:-61;--lama:1.85s;--tunda:0.5s">
-          <img src="https://putrohramadhan.com/_assets/media/31642fb913c1c5ac57015c4e73d15cde.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/31642fb913c1c5ac57015c4e73d15cde.jpg 533w, https://putrohramadhan.com/_assets/media/50f391a0119f4f2f241dfedfee2a4b60.jpg 1600w"
-            sizes="17vw" width="1600" height="2400" alt="Dark patterned jacket with a grey patterned skirt" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/50f391a0119f4f2f241dfedfee2a4b60.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/31642fb913c1c5ac57015c4e73d15cde.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/31642fb913c1c5ac57015c4e73d15cde.jpg 533w, https://putrohramadhan.com/_assets/media/50f391a0119f4f2f241dfedfee2a4b60.jpg 1600w"
+              sizes="(min-width: 800px) 24vw, 56vw" width="1600" height="2400" alt="Dark patterned jacket with a grey patterned skirt" loading="lazy">
+          </a>
         </li>
-      </ul>
+        </ul>
+      </div>
+      <div class="putaran-tombol">
+        <button type="button" data-putar="-1" aria-label="Previous look"></button>
+        <button type="button" data-putar="1" aria-label="Next look"></button>
+      </div>
     </section>
 
     <!-- 6. VIDEO -->
-    <section class="lembar gelap lanjutan">
-      <video class="taruh" data-gerak="kiri" style="--x:110;--y:36;--w:343;--h:600;--lama:1.02s;--tunda:0.11s"
-        src="https://putrohramadhan.com/_assets/video/14c1e165819f26627c135c8ce47b8060.mp4"
+    <section class="video gelap">
+      <video src="https://putrohramadhan.com/_assets/video/14c1e165819f26627c135c8ce47b8060.mp4"
         poster="https://putrohramadhan.com/_assets/video/c4fcb59f542cf308d4c69cef231b8abe.jpg"
         width="720" height="1280" muted loop playsinline preload="none" aria-label="Video: lime green jacket with striped shorts"></video>
-      <video class="taruh" data-gerak="kiri" style="--x:512;--y:36;--w:343;--h:600;--lama:1.02s;--tunda:0.28s"
-        src="https://putrohramadhan.com/_assets/video/85225ea8a84158fd92c2ae4abdf1c03f.mp4"
+      <video src="https://putrohramadhan.com/_assets/video/85225ea8a84158fd92c2ae4abdf1c03f.mp4"
         poster="https://putrohramadhan.com/_assets/video/80f630b7d56ef0c1f435f1e0c642d63c.jpg"
         width="720" height="1280" muted loop playsinline preload="none" aria-label="Video: mint green belted jacket"></video>
-      <video class="taruh" data-gerak="kiri" style="--x:913;--y:36;--w:343;--h:600;--lama:1.02s;--tunda:0.46s"
-        src="https://putrohramadhan.com/_assets/video/b8803c013eb9f5bf5907fce0dbc0cb88.mp4"
+      <video src="https://putrohramadhan.com/_assets/video/b8803c013eb9f5bf5907fce0dbc0cb88.mp4"
         poster="https://putrohramadhan.com/_assets/video/289871df27d820f5687ca58976de8dd8.jpg"
         width="720" height="1280" muted loop playsinline preload="none" aria-label="Video: model walking down a corridor"></video>
-      <img class="taruh" style="--x:654;--y:679;--w:57" src="https://putrohramadhan.com/_assets/media/e0de32c18a3e2f6fd725a1818dad5c52.png" width="800" height="738" alt="" loading="lazy">
     </section>
 
-    <!-- 7. OUR CLIENTS -->
-    <section class="lembar terang">
-      <h2 class="taruh judul-klien" data-gerak="bawah" style="--x:77;--y:77;--lama:0.5s">Our <em>Clients</em></h2>
-      <ul>
-        <li class="taruh" data-gerak="kiri" style="--x:77;--y:226;--w:213;--h:266;--iw:213;--it:-9;--lama:1.06s;--tunda:0.11s">
-          <img src="https://putrohramadhan.com/_assets/media/728086942b0e0a9c8da82eea455c14bd.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/728086942b0e0a9c8da82eea455c14bd.jpg 601w, https://putrohramadhan.com/_assets/media/17f61ee2639bd05bd1d5eab30efa85c8.jpg 1080w"
-            sizes="16vw" width="1080" height="1436" alt="Client in a dark green patterned jacket with white lace" loading="lazy">
+    <!-- 7. OUR CLIENTS: dua baris yang mengalir berlawanan arah -->
+    <section id="clients" class="klien terang">
+      <h2>Our <em>Clients</em></h2>
+      <div class="arus" data-arah="-1">
+        <ul class="foto">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/17f61ee2639bd05bd1d5eab30efa85c8.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/728086942b0e0a9c8da82eea455c14bd.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/728086942b0e0a9c8da82eea455c14bd.jpg 601w, https://putrohramadhan.com/_assets/media/17f61ee2639bd05bd1d5eab30efa85c8.jpg 1080w"
+              sizes="(min-width: 800px) 26vw, 60vw" width="1080" height="1436" alt="Client in a dark green patterned jacket with white lace" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="kiri" style="--x:315;--y:226;--w:213;--h:266;--iw:264;--il:-40;--it:-64;--lama:1.06s;--tunda:0.28s">
-          <img src="https://putrohramadhan.com/_assets/media/f50b67a4471937ba60220a4ea6900839.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/f50b67a4471937ba60220a4ea6900839.jpg 640w, https://putrohramadhan.com/_assets/media/9f59fd313787144458cb1a39c4b418eb.jpg 1080w"
-            sizes="19vw" width="1080" height="1349" alt="Client in a red patterned jacket with wide denim trousers" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/9f59fd313787144458cb1a39c4b418eb.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/f50b67a4471937ba60220a4ea6900839.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/f50b67a4471937ba60220a4ea6900839.jpg 640w, https://putrohramadhan.com/_assets/media/9f59fd313787144458cb1a39c4b418eb.jpg 1080w"
+              sizes="(min-width: 800px) 26vw, 60vw" width="1080" height="1349" alt="Client in a red patterned jacket with wide denim trousers" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="kiri" style="--x:554;--y:226;--w:213;--h:266;--iw:213;--it:-9;--lama:1.06s;--tunda:0.46s">
-          <img src="https://putrohramadhan.com/_assets/media/fda9c1cbf9ed7de5fd77d54a5431a80c.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/fda9c1cbf9ed7de5fd77d54a5431a80c.jpg 602w, https://putrohramadhan.com/_assets/media/2e0ed515f199ba99a1953dd9972c75d4.jpg 1080w"
-            sizes="16vw" width="1080" height="1435" alt="Client in a brown patterned jacket with a black skirt" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/2e0ed515f199ba99a1953dd9972c75d4.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/fda9c1cbf9ed7de5fd77d54a5431a80c.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/fda9c1cbf9ed7de5fd77d54a5431a80c.jpg 602w, https://putrohramadhan.com/_assets/media/2e0ed515f199ba99a1953dd9972c75d4.jpg 1080w"
+              sizes="(min-width: 800px) 26vw, 60vw" width="1080" height="1435" alt="Client in a brown patterned jacket with a black skirt" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="kiri" style="--x:554;--y:527;--w:213;--h:266;--iw:213;--lama:1.06s;--tunda:0.63s">
-          <img src="https://putrohramadhan.com/_assets/media/6d3fb9ec6e8bf2850485df2a1a5eaa89.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/6d3fb9ec6e8bf2850485df2a1a5eaa89.jpg 640w, https://putrohramadhan.com/_assets/media/f4f9008ebca0a4f7bb58015666302288.jpg 1080w"
-            sizes="16vw" width="1080" height="1350" alt="Client in a grey and pink patterned wrap jacket" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/f4f9008ebca0a4f7bb58015666302288.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/6d3fb9ec6e8bf2850485df2a1a5eaa89.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/6d3fb9ec6e8bf2850485df2a1a5eaa89.jpg 640w, https://putrohramadhan.com/_assets/media/f4f9008ebca0a4f7bb58015666302288.jpg 1080w"
+              sizes="(min-width: 800px) 26vw, 60vw" width="1080" height="1350" alt="Client in a grey and pink patterned wrap jacket" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="kiri" style="--x:792;--y:527;--w:213;--h:266;--iw:213;--lama:1.06s;--tunda:0.81s">
-          <img src="https://putrohramadhan.com/_assets/media/3772fd80e24966add0c424aa491a0ffa.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/3772fd80e24966add0c424aa491a0ffa.jpg 640w, https://putrohramadhan.com/_assets/media/46c185bd79f239003facb6b0dc6167ee.jpg 1080w"
-            sizes="16vw" width="1080" height="1349" alt="Client in a short patterned jacket with a blue and yellow skirt" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/46c185bd79f239003facb6b0dc6167ee.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/3772fd80e24966add0c424aa491a0ffa.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/3772fd80e24966add0c424aa491a0ffa.jpg 640w, https://putrohramadhan.com/_assets/media/46c185bd79f239003facb6b0dc6167ee.jpg 1080w"
+              sizes="(min-width: 800px) 26vw, 60vw" width="1080" height="1349" alt="Client in a short patterned jacket with a blue and yellow skirt" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="kiri" style="--x:1031;--y:527;--w:213;--h:266;--iw:213;--lama:1.06s;--tunda:0.98s">
-          <img src="https://putrohramadhan.com/_assets/media/a185e3bb979eb793f9d4bc9e067a6c69.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/a185e3bb979eb793f9d4bc9e067a6c69.jpg 640w, https://putrohramadhan.com/_assets/media/8a76da4bd6cae948665d333ae6b01189.jpg 1080w"
-            sizes="16vw" width="1080" height="1350" alt="Client in a long patterned jacket with a pleated blue skirt" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/8a76da4bd6cae948665d333ae6b01189.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/a185e3bb979eb793f9d4bc9e067a6c69.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/a185e3bb979eb793f9d4bc9e067a6c69.jpg 640w, https://putrohramadhan.com/_assets/media/8a76da4bd6cae948665d333ae6b01189.jpg 1080w"
+              sizes="(min-width: 800px) 26vw, 60vw" width="1080" height="1350" alt="Client in a long patterned jacket with a pleated blue skirt" loading="lazy">
+          </a>
         </li>
-      </ul>
-    </section>
-
-    <!-- 8. OUR CLIENTS, LANJUTAN -->
-    <section class="lembar terang lanjutan">
-      <ul>
-        <li class="taruh" data-gerak="kiri" style="--x:77;--y:77;--w:213;--h:266;--iw:213;--lama:1.06s;--tunda:0.11s">
-          <img src="https://putrohramadhan.com/_assets/media/cfb831c5854b85e441b841385a2169db.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/cfb831c5854b85e441b841385a2169db.jpg 640w, https://putrohramadhan.com/_assets/media/e95d5a4e5bc472d52db15a46d66597b1.jpg 1080w"
-            sizes="16vw" width="1080" height="1350" alt="Client in a plum jacket with a patterned skirt" loading="lazy">
+        </ul>
+      </div>
+      <div class="arus" data-arah="1">
+        <ul class="foto">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/e95d5a4e5bc472d52db15a46d66597b1.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/cfb831c5854b85e441b841385a2169db.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/cfb831c5854b85e441b841385a2169db.jpg 640w, https://putrohramadhan.com/_assets/media/e95d5a4e5bc472d52db15a46d66597b1.jpg 1080w"
+              sizes="(min-width: 800px) 26vw, 60vw" width="1080" height="1350" alt="Client in a plum jacket with a patterned skirt" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="kiri" style="--x:315;--y:77;--w:213;--h:266;--iw:231;--il:-9;--lama:1.06s;--tunda:0.28s">
-          <img src="https://putrohramadhan.com/_assets/media/8658f1f588ef32a85ab33015996e41fc.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/8658f1f588ef32a85ab33015996e41fc.jpg 696w, https://putrohramadhan.com/_assets/media/068529a77d5adab61fa68748aa05fd8c.jpg 1080w"
-            sizes="17vw" width="1080" height="1241" alt="Client in a blue patterned dress with a crown and sash" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/068529a77d5adab61fa68748aa05fd8c.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/8658f1f588ef32a85ab33015996e41fc.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/8658f1f588ef32a85ab33015996e41fc.jpg 696w, https://putrohramadhan.com/_assets/media/068529a77d5adab61fa68748aa05fd8c.jpg 1080w"
+              sizes="(min-width: 800px) 26vw, 60vw" width="1080" height="1241" alt="Client in a blue patterned dress with a crown and sash" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="kiri" style="--x:554;--y:77;--w:213;--h:266;--iw:214;--lama:1.06s;--tunda:0.46s">
-          <img src="https://putrohramadhan.com/_assets/media/7be7b4e9b4452e354f7d1df6d083a16d.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/7be7b4e9b4452e354f7d1df6d083a16d.jpg 643w, https://putrohramadhan.com/_assets/media/e163d94de459f6e01471f777c140265b.jpg 1080w"
-            sizes="16vw" width="1080" height="1343" alt="Client in a pink patterned jacket on theatre stairs" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/e163d94de459f6e01471f777c140265b.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/7be7b4e9b4452e354f7d1df6d083a16d.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/7be7b4e9b4452e354f7d1df6d083a16d.jpg 643w, https://putrohramadhan.com/_assets/media/e163d94de459f6e01471f777c140265b.jpg 1080w"
+              sizes="(min-width: 800px) 26vw, 60vw" width="1080" height="1343" alt="Client in a pink patterned jacket on theatre stairs" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="kiri" style="--x:554;--y:384;--w:213;--h:266;--iw:213;--lama:1.06s;--tunda:0.63s">
-          <img src="https://putrohramadhan.com/_assets/media/34d286e39ee3113c907e4e6786ae05d2.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/34d286e39ee3113c907e4e6786ae05d2.jpg 641w, https://putrohramadhan.com/_assets/media/25686a20e9b9a64e38cd96661db6b1d0.jpg 1080w"
-            sizes="16vw" width="1080" height="1347" alt="Client in a pink patterned jacket with a sheer skirt" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/25686a20e9b9a64e38cd96661db6b1d0.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/34d286e39ee3113c907e4e6786ae05d2.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/34d286e39ee3113c907e4e6786ae05d2.jpg 641w, https://putrohramadhan.com/_assets/media/25686a20e9b9a64e38cd96661db6b1d0.jpg 1080w"
+              sizes="(min-width: 800px) 26vw, 60vw" width="1080" height="1347" alt="Client in a pink patterned jacket with a sheer skirt" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="kiri" style="--x:792;--y:384;--w:213;--h:266;--iw:213;--lama:1.06s;--tunda:0.81s">
-          <img src="https://putrohramadhan.com/_assets/media/74d8069603cd3d6b354246bb7496466a.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/74d8069603cd3d6b354246bb7496466a.jpg 640w, https://putrohramadhan.com/_assets/media/8a06459b5b9df2cade7073f097c5a35b.jpg 1080w"
-            sizes="16vw" width="1080" height="1349" alt="Client in a mint patterned jacket with cream trousers" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/8a06459b5b9df2cade7073f097c5a35b.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/74d8069603cd3d6b354246bb7496466a.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/74d8069603cd3d6b354246bb7496466a.jpg 640w, https://putrohramadhan.com/_assets/media/8a06459b5b9df2cade7073f097c5a35b.jpg 1080w"
+              sizes="(min-width: 800px) 26vw, 60vw" width="1080" height="1349" alt="Client in a mint patterned jacket with cream trousers" loading="lazy">
+          </a>
         </li>
-        <li class="taruh" data-gerak="kiri" style="--x:1031;--y:384;--w:213;--h:266;--iw:213;--lama:1.06s;--tunda:0.98s">
-          <img src="https://putrohramadhan.com/_assets/media/74c1a8b2cef42b5f9726d20615b9df61.jpg"
-            srcset="https://putrohramadhan.com/_assets/media/74c1a8b2cef42b5f9726d20615b9df61.jpg 640w, https://putrohramadhan.com/_assets/media/60da25fa1829c5cc0c62e04135576910.jpg 1080w"
-            sizes="16vw" width="1080" height="1349" alt="Client in a cream jacket with brown patterned trim, side view" loading="lazy">
+        <li>
+          <a href="https://putrohramadhan.com/_assets/media/60da25fa1829c5cc0c62e04135576910.jpg">
+            <img src="https://putrohramadhan.com/_assets/media/74c1a8b2cef42b5f9726d20615b9df61.jpg"
+              srcset="https://putrohramadhan.com/_assets/media/74c1a8b2cef42b5f9726d20615b9df61.jpg 640w, https://putrohramadhan.com/_assets/media/60da25fa1829c5cc0c62e04135576910.jpg 1080w"
+              sizes="(min-width: 800px) 26vw, 60vw" width="1080" height="1349" alt="Client in a cream jacket with brown patterned trim, side view" loading="lazy">
+          </a>
         </li>
-      </ul>
-      <img class="taruh" style="--x:654;--y:679;--w:57" src="https://putrohramadhan.com/_assets/media/e0de32c18a3e2f6fd725a1818dad5c52.png" width="800" height="738" alt="" loading="lazy">
-    </section>
-
-    <!-- 9. CONTACT -->
-    <section id="page-1" class="lembar gelap">
-      <img class="taruh" style="--x:38;--y:38;--w:78" src="https://putrohramadhan.com/_assets/media/d31f75f8b68b8505b672841ac2a2a07f.png" width="800" height="800" alt="" loading="lazy">
-      <img class="taruh" style="--x:114;--y:55;--w:301" src="https://putrohramadhan.com/_assets/media/d979567adcaf6c9fb7bb8a7657a17dca.png" width="800" height="114" alt="PutrohRamadhan" loading="lazy">
-      <h2 class="taruh judul-kontak" data-gerak="kiri" style="--x:77;--y:226;--lama:0.5s">Contact <em>us</em></h2>
-      <address class="taruh" style="--x:783;--y:235">www.putrohramadhan.com<br>
-        (+62) 812-8371-8769<br>
-        <br>
-        Jalan Gapura Menteng Asri 14.A<br>
-        Bintaro, Pondok Ranji, Ciputat Timur<br>
-        Kota Tangerang Selatan, Banten<br>
-        15412</address>
-      <img class="taruh putihkan" style="--x:717;--y:363;--w:43" src="https://putrohramadhan.com/_assets/media/36cb139a22729792bee169033e4fac9e.svg" width="503" height="489" alt="" loading="lazy">
-      <a class="taruh ikon-wa" style="--x:783;--y:492;--w:46;--h:43" href="https://wa.me/6281283718769" target="_blank" rel="noopener"><img src="https://putrohramadhan.com/_assets/media/9ed42c16490266d1f20b14bbd23c9c76.svg" width="677" height="439" alt="WhatsApp"></a>
-      <a class="taruh putihkan" style="--x:842;--y:492;--w:43;--h:43" href="https://www.instagram.com/putrohramadhanofficial?igsh=aXF2dWc5MmJ2dWx5" target="_blank" rel="noopener"><img src="https://putrohramadhan.com/_assets/media/216c707feb04937484a0fba6be590fcf.svg" width="237" height="237" alt="Instagram"></a>
-      <img class="taruh" style="--x:657;--y:679;--w:53" src="https://putrohramadhan.com/_assets/media/d31f75f8b68b8505b672841ac2a2a07f.png" width="800" height="800" alt="" loading="lazy">
+        </ul>
+      </div>
     </section>
 
   </main>
+
+  <!-- 8. CONTACT -->
+  <footer id="contact" class="kontak gelap">
+    <h2>Contact <em>us</em></h2>
+    <address>
+      <p>www.putrohramadhan.com<br>
+        <a href="tel:+6281283718769">(+62) 812-8371-8769</a></p>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Jalan+Gapura+Menteng+Asri+14.A+Pondok+Ranji+Ciputat+Timur+Tangerang+Selatan" target="_blank" rel="noopener">Jalan Gapura Menteng Asri 14.A<br>
+        Bintaro, Pondok Ranji, Ciputat Timur<br>
+        Kota Tangerang Selatan, Banten<br>
+        15412</a></p>
+      <div class="ikon-deret">
+        <a class="ikon ikon-wa" href="https://wa.me/6281283718769" target="_blank" rel="noopener"><img src="https://putrohramadhan.com/_assets/media/9ed42c16490266d1f20b14bbd23c9c76.svg" width="677" height="439" alt="WhatsApp"></a>
+        <a class="ikon ikon-ig" href="https://www.instagram.com/putrohramadhanofficial" target="_blank" rel="noopener"><img src="https://putrohramadhan.com/_assets/media/216c707feb04937484a0fba6be590fcf.svg" width="237" height="237" alt="Instagram"></a>
+      </div>
+    </address>
+  </footer>
+
+  <!-- 9. OUTRO: digambar mengikuti guliran oleh js/tenun.js -->
+  <section class="outro" aria-label="PutrohRamadhan">
+    <div class="outro-panggung">
+      <canvas aria-hidden="true"></canvas>
+      <span class="outro-benang"></span>
+      <div class="outro-merek">
+        <img class="outro-lambang" src="https://putrohramadhan.com/_assets/media/d31f75f8b68b8505b672841ac2a2a07f.png" width="800" height="800" alt="" loading="lazy">
+        <span class="outro-nama"><img src="https://putrohramadhan.com/_assets/media/d979567adcaf6c9fb7bb8a7657a17dca.png" width="800" height="114" alt="PutrohRamadhan" loading="lazy"></span>
+        <div class="outro-tombol">
+          <a href="#top">Back to top</a>
+          <button type="button" data-putar-intro>Replay intro</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Foto besar, diatur js/main.js -->
+  <dialog class="lihat" aria-label="Enlarged photo">
+    <img src="data:," alt="">
+    <button type="button" class="lihat-geser" data-arah="-1" aria-label="Previous photo"></button>
+    <button type="button" class="lihat-geser" data-arah="1" aria-label="Next photo"></button>
+    <button type="button" class="lihat-tutup">Close</button>
+  </dialog>
 </body>
 
 </html>

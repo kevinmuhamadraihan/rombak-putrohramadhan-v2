@@ -1,0 +1,5 @@
+Berkas di folder ini dipakai oleh film pembuka (js/film.js).
+
+langit.webp, cahaya-senja.webp : diolah dari HDRI "Umhlanga Sunrise", Poly Haven, lisensi CC0
+cahaya-gudang.webp             : diolah dari HDRI gudang dalam paket @pmndrs/assets, lisensi CC0
+Berkas lainnya                 : dibuat sendiri lewat program

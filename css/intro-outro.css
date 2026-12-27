@@ -1,0 +1,268 @@
+/* ==================================================================
+   INTRO DAN OUTRO
+   Motifnya digambar di <canvas> oleh js/tenun.js. File ini mengatur
+   lambang, nama, dan tombol di atasnya.
+   ================================================================== */
+
+/* INTRO ============================================================ */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: var(--hitam);
+  color: var(--putih);
+  animation: intro-darurat 1ms 45s forwards;
+}
+
+.intro[hidden] {
+  display: none;
+}
+
+/* Kalau js/tenun.js gagal dimuat, intro tetap menghilang sendiri */
+@keyframes intro-darurat {
+  to { visibility: hidden; }
+}
+
+.intro canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-merek {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(1rem, 3vmin, 2rem);
+}
+
+.intro-lambang {
+  width: clamp(8rem, 30vmin, 17rem);
+  opacity: 0;
+}
+
+.intro-nama {
+  display: block;
+  width: min(78vw, 34rem);
+  clip-path: inset(0 50%);
+}
+
+.intro-lewati {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  background: rgb(0 0 0 / 0.5);
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 99px;
+}
+
+.intro-lewati:hover {
+  border-color: var(--emas);
+  color: var(--emas);
+}
+
+/* Selama film 3D disiapkan, lambangnya berdenyut pelan */
+.intro-film {
+  z-index: 1;
+  transition: opacity 0.6s;
+}
+
+.intro.menyiapkan .intro-film {
+  opacity: 0;
+}
+
+.intro-lewati {
+  z-index: 2;
+}
+
+.intro.menyiapkan .intro-lambang {
+  animation: denyut 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes denyut {
+  from { opacity: 0.15; }
+  to   { opacity: 0.9; }
+}
+
+/* Akhir film: layar memudar ke halaman utama */
+.intro.pudar {
+  opacity: 0;
+  background: none;
+  pointer-events: none;
+  transition: opacity 0.85s ease-in;
+}
+
+.intro.pudar .intro-lewati {
+  display: none;
+}
+
+/* Tahap "merek": lambang berputar masuk, nama terbuka dari tengah */
+.intro.merek .intro-lambang {
+  animation: lambang-masuk 1.1s var(--halus) both;
+}
+
+.intro.merek .intro-nama {
+  animation: nama-buka 0.9s 0.35s var(--halus) both;
+}
+
+/* Tahap "buka": layar terbelah, lambang membesar dan menghilang */
+.intro.buka {
+  background: none;
+  pointer-events: none;
+}
+
+.intro.buka .intro-merek {
+  animation: merek-pergi 0.6s cubic-bezier(0.6, 0, 0.9, 0.4) both;
+}
+
+.intro.buka .intro-lewati {
+  display: none;
+}
+
+@keyframes lambang-masuk {
+  from { opacity: 0; transform: scale(0.35) rotate(-135deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes nama-buka {
+  from { clip-path: inset(0 50%); }
+  to   { clip-path: inset(0 0); }
+}
+
+@keyframes merek-pergi {
+  to { opacity: 0; transform: scale(1.35); }
+}
+
+/* Halaman tidak bisa digulir selama intro */
+.sedang-intro {
+  overflow: hidden;
+}
+
+/* Kepala dan nama brand di hero muncul setelah layar terbelah */
+.siap .kepala,
+.siap .hero-nama {
+  transition: opacity 1s 0.5s, clip-path 1.8s 0.35s var(--halus), translate 0.7s var(--halus), background 0.5s;
+}
+
+.siap:not(.intro-selesai) .kepala {
+  opacity: 0;
+}
+
+.siap .hero-nama {
+  clip-path: inset(0);
+}
+
+.siap:not(.intro-selesai) .hero-nama {
+  opacity: 0;
+  clip-path: inset(0 50%);
+}
+
+/* Nama di kepala halaman kosong dulu: nama besar di hero yang akan
+   mengecil dan terbang ke tempat itu (js/hero.js) */
+.siap .kepala.menunggu .logo img:last-child {
+  opacity: 0;
+}
+
+.siap.intro-selesai .kepala {
+  transition-delay: 0s;
+}
+
+/* OUTRO ============================================================ */
+/* Tingginya lebih dari satu layar. Panggungnya menempel, dan gambarnya
+   maju mengikuti guliran. --p diisi js/tenun.js, dari 0 sampai 1. */
+.outro {
+  position: relative;
+  height: 280svh;
+  background: var(--hitam);
+  color: var(--putih);
+}
+
+.outro-panggung {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.outro canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ujung benang emas yang turun ke lambang */
+.outro-benang {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 50%;
+  margin-left: -2px;
+  background: linear-gradient(90deg, #ab7c2d 0 32%, #ffe3a3 32% 68%, #ab7c2d 68%);
+  transform: scaleY(var(--benang, 0));
+  transform-origin: top;
+  opacity: calc(1 - var(--lambang, 1));
+}
+
+.outro-merek {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(1rem, 3vmin, 2rem);
+}
+
+.outro-lambang {
+  width: clamp(8rem, 34vmin, 19rem);
+  opacity: var(--jadi, 1); /* muncul setelah kepingannya di js/tenun.js menyatu */
+}
+
+.outro-nama {
+  display: block;
+  width: min(80vw, 38rem);
+  opacity: var(--jadi, 1);
+}
+
+.outro-tombol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  opacity: var(--tombol, 1);
+}
+
+.outro-tombol > * {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  padding: 0 1.6rem;
+  background: rgb(0 0 0 / 0.6);
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 99px;
+  text-decoration: none;
+}
+
+.outro-tombol > *:hover {
+  background: var(--emas);
+  border-color: var(--emas);
+  color: var(--hitam);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+
+  .outro {
+    height: 100svh;
+  }
+}

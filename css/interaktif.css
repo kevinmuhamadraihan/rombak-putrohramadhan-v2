@@ -1,0 +1,494 @@
+/* ==================================================================
+   EFEK INTERAKTIF
+
+   Daftar isi:
+   1. Sorot: motif menyala emas di sekitar kursor
+   2. Cincin kursor
+   3. Huruf judul
+   4. Foto: terbuka seperti anyaman, miring mengikuti kursor
+   5. Video
+   6. Putaran 3D New Collection
+   7. Benang emas
+   8. Anyaman antarbagian dan ekor kursor
+   9. Foto besar
+
+   Kelas .siap dipasang js/main.js di <html>. Tanpa JavaScript, semua
+   isi tetap tampil biasa.
+   ================================================================== */
+
+/* 1. SOROT ========================================================= */
+/* Lapisan kecil ini memuat motif yang sama persis letaknya, tapi emas.
+   Posisinya digeser js/main.js mengikuti kursor. */
+.sorot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: var(--sisi);
+  height: var(--sisi);
+  background-size: var(--lebar-motif);
+  background-repeat: repeat-y;
+  mask-image: radial-gradient(circle closest-side, #000 10%, rgb(0 0 0 / 0.55) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.sorot.nyala {
+  opacity: 1;
+}
+
+/* Lebih redup di belakang tulisan supaya tetap mudah dibaca */
+.about > .sorot.nyala,
+.kontak > .sorot.nyala {
+  opacity: 0.55;
+}
+
+.gelap > .sorot {
+  background-image: var(--motif-gelap);
+  filter: brightness(3.5) sepia(1) saturate(1.9) hue-rotate(-13deg);
+}
+
+.terang > .sorot {
+  background-image: var(--motif-terang);
+  filter: brightness(3.2) sepia(1) saturate(2.1) hue-rotate(-11deg);
+}
+
+/* 2. CINCIN KURSOR ================================================= */
+.kursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  pointer-events: none;
+}
+
+.kursor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--emas);
+  rotate: 45deg; /* belah ketupat, seperti kotak pada motif */
+  transition: scale 0.35s var(--halus), background 0.35s;
+}
+
+.kursor.tautan::before {
+  scale: 0.45;
+  background: var(--emas);
+}
+
+.kursor.foto::before {
+  scale: 2;
+  background: rgb(217 178 95 / 0.18);
+}
+
+/* 3. HURUF ========================================================= */
+/* Tiap huruf naik dari balik garis yang tidak terlihat: hurufnya
+   bergeser ke atas sementara potongannya terbuka dengan laju sama. */
+.siap h2 .huruf {
+  display: inline-block;
+  translate: 0 105%;
+  clip-path: inset(-25% -30% 105% -30%);
+  transition: translate 1.25s var(--halus), clip-path 1.25s var(--halus);
+  transition-delay: calc(var(--ke) * 34ms);
+}
+
+/* --dekat: 0 sampai 1, makin dekat kursor makin terangkat dan keemasan */
+.siap h2 .huruf {
+  color: color-mix(in oklab, currentColor, var(--emas) calc(var(--dekat, 0) * 100%));
+  transform: translateY(calc(var(--dekat, 0) * -0.13em)) scaleY(calc(1 + var(--dekat, 0) * 0.12));
+  transform-origin: 50% 90%;
+}
+
+.siap h2.tampak .huruf {
+  translate: 0 0;
+  clip-path: inset(-25% -30% -35% -30%);
+}
+
+/* 4. FOTO ========================================================== */
+/* Foto hero digambar di canvas; aslinya tetap ada untuk diklik dan dibaca */
+.siap .hero-foto li {
+  opacity: 0;
+}
+
+.siap .hero-foto:focus-within li:has(:focus-visible) {
+  opacity: 1;
+}
+
+/* --buka naik dari 0 ke 1: helai-helainya melebar sampai fotonya utuh */
+@property --buka {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+.siap .design-foto a {
+  --buka: 0;
+  mask-image: repeating-linear-gradient(90deg, #000 0 calc(var(--buka) * 10%), transparent 0 10%);
+  transition: --buka 1.3s var(--halus);
+  transition-delay: calc(var(--urut, 0) * 90ms);
+}
+
+.siap .design-foto .tampak a {
+  --buka: 1;
+}
+
+.siap .design-foto .utuh a {
+  mask-image: none;
+}
+
+.siap .design-foto li {
+  transform: perspective(70rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.7s var(--halus);
+}
+
+.siap .design-foto .tali-bungkus {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 0;
+  transform: none;
+}
+
+.tali .jepitan {
+  fill: var(--emas);
+  stroke: none;
+}
+
+.arus a img,
+.design-foto a {
+  transition: scale 0.9s var(--halus);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arus a:hover img {
+    scale: 1.07;
+  }
+
+  .foto a {
+    cursor: zoom-in;
+  }
+}
+
+/* Tombol sedikit tertarik ke arah kursor */
+.menu-kontak,
+.outro-tombol > * {
+  translate: var(--tx, 0) var(--ty, 0);
+  transition: translate 0.6s var(--halus), background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.menu-kontak:hover {
+  background: var(--emas);
+  border-color: var(--emas);
+  color: var(--hitam);
+}
+
+.menu-koleksi {
+  background: linear-gradient(var(--emas), var(--emas)) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.6s var(--halus);
+}
+
+.menu-koleksi:hover {
+  background-size: 100% 2px;
+}
+
+.siap .kontak address > * {
+  opacity: 0;
+  translate: 0 2.5rem;
+  transition: opacity 1s, translate 1.2s var(--halus);
+  transition-delay: calc(0.25s + var(--urut, 0) * 0.12s);
+}
+
+.siap .kontak address > .tampak {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* 5. VIDEO ========================================================= */
+.siap .video video {
+  clip-path: inset(100% 0 0);
+  transition: clip-path 1.5s var(--halus);
+}
+
+.siap .video video:nth-of-type(2) {
+  transition-delay: 0.14s;
+}
+
+.siap .video video:nth-of-type(3) {
+  transition-delay: 0.28s;
+}
+
+.siap .video.tampak video {
+  clip-path: inset(0);
+}
+
+/* 6. PUTARAN 3D ==================================================== */
+/* 12 foto berdiri melingkar. js/putaran.js memutar lingkarannya. */
+.putaran-tombol {
+  display: none;
+}
+
+.siap .koleksi {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 30rem;
+  padding: 5.5rem 0 1.75rem;
+}
+
+.siap .putaran {
+  --lebar-foto: min(56vw, 30svh);
+  --jari: 2.6;    /* dikali lebar foto */
+  --pandang: 6;
+  position: relative;
+  flex: 1;
+  cursor: grab;
+  touch-action: pan-y; /* geser mendatar memutar, geser tegak tetap menggulir */
+  user-select: none;
+}
+
+.siap .putaran.diseret {
+  cursor: grabbing;
+}
+
+.siap .cincin {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  display: block;
+  width: 0;
+  height: 0;
+  padding: 0;
+}
+
+.siap .cincin li {
+  position: absolute;
+  width: var(--lebar-foto);
+  height: calc(var(--lebar-foto) * 1.5);
+  margin: calc(var(--lebar-foto) * -0.75) 0 0 calc(var(--lebar-foto) * -0.5);
+  will-change: transform;
+}
+
+.siap .cincin a {
+  cursor: inherit;
+}
+
+.siap .cincin img {
+  pointer-events: none;
+}
+
+/* Pantulan di lantai: salinan foto yang dibalik oleh js/putaran.js */
+.siap .cincin .pantul {
+  position: absolute;
+  top: calc(100% + 6px);
+  height: 32%;
+  object-position: 50% 100%;
+  transform: scaleY(-1);
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.42));
+}
+
+/* Makin ke belakang makin gelap, termasuk pantulannya */
+.siap .cincin li::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -34%;
+  background: #000;
+  opacity: var(--gelap, 0);
+  pointer-events: none;
+}
+
+.siap .putaran-tombol {
+  display: flex;
+  justify-content: center;
+  gap: 1.75rem;
+  padding: 0.6rem 0;
+}
+
+.putaran-tombol button {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: rgb(0 0 0 / 0.5);
+  border: 1px solid rgb(255 255 255 / 0.5);
+  rotate: 45deg;
+  transition: border-color 0.3s, color 0.3s, scale 0.5s var(--halus);
+}
+
+.putaran-tombol button:hover {
+  border-color: var(--emas);
+  color: var(--emas);
+  scale: 1.12;
+}
+
+@media (min-width: 800px) {
+  .siap .putaran {
+    --lebar-foto: min(21vw, 34svh);
+    --jari: 2.9;
+    --pandang: 5.4;
+  }
+}
+
+/* HP yang dimiringkan */
+@media (max-height: 520px) {
+  .siap .koleksi {
+    min-height: 19rem;
+    padding: 1.5rem 0 0.5rem;
+  }
+
+  .siap .koleksi h2 {
+    font-size: 3.5rem;
+  }
+
+  .putaran-tombol button {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+
+/* 7. BENANG EMAS ==================================================== */
+.koleksi > :not(.sorot),
+.klien > :not(.sorot),
+.video > :not(.sorot),
+.panggung {
+  position: relative;
+  z-index: 2;
+}
+
+/* Letaknya di atas latar tapi di belakang foto dan tulisan (z-index 2) */
+.benang {
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.benang path {
+  fill: none;
+  stroke: #ab7c2d;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* Serat terang di tengah benang */
+.benang path + path {
+  stroke: #ffe3a3;
+  stroke-width: 1.4;
+}
+
+.benang rect {
+  fill: #ffe3a3;
+  stroke: #ab7c2d;
+  stroke-width: 2;
+}
+
+/* 8. ANYAMAN DAN EKOR KURSOR (js/gerak.js) ========================= */
+.siap .anyaman {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  z-index: 5;
+  width: 100%;
+  height: 38svh;
+  pointer-events: none;
+}
+
+.ekor {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 9. FOTO BESAR ==================================================== */
+.lihat {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: rgb(0 0 0 / 0.93);
+  color: var(--putih);
+}
+
+.lihat[open] {
+  display: grid;
+  place-items: center;
+}
+
+.lihat::backdrop {
+  background: none;
+}
+
+.lihat img {
+  max-width: 100vw;
+  max-height: 86dvh;
+  object-fit: contain;
+}
+
+.lihat-geser,
+.lihat-tutup {
+  position: absolute;
+  background: rgb(0 0 0 / 0.5);
+  border: 1px solid rgb(255 255 255 / 0.45);
+}
+
+.lihat-geser {
+  top: 50%;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-top: -1.625rem;
+  rotate: 45deg;
+}
+
+.lihat-geser[data-arah="-1"] { left: 1.5rem; }
+.lihat-geser[data-arah="1"] { right: 1.5rem; }
+
+/* Tanda panah dibuat dari dua sisi kotak */
+.lihat-geser::before,
+.putaran-tombol button::before {
+  content: "";
+  position: absolute;
+  inset: 37%;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+}
+
+.lihat-geser[data-arah="1"]::before,
+.putaran-tombol [data-putar="1"]::before {
+  border-width: 2px 2px 0 0;
+}
+
+.lihat-tutup {
+  right: 1.25rem;
+  top: 1.25rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 99px;
+}
+
+.lihat-geser:hover,
+.lihat-tutup:hover {
+  border-color: var(--emas);
+  color: var(--emas);
+}
+
+/* Foto kecil melebur menjadi foto besar (View Transitions) */
+::view-transition-group(foto) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+::view-transition-old(foto),
+::view-transition-new(foto) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
