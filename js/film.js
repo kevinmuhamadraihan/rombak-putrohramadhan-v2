@@ -160,7 +160,8 @@ window.putarFilm = async (canvas, ringan) => {
     else if (t < WAKTU.derek2[1]) { const [y, z] = angkat(n2, [Y_SLOT + naikTurun, Z_SLOT], [Y_BAK, 0]); kp.set(X.derekB, y, z); kontainer.rotation.x = -ayun(n2); }
     else { kp.set(truk2.position.x, Y_BAK, 0); kontainer.rotation.z = truk2.rotation.z; }
     const tutup = lembut(antara(t, WAKTU.pintu));
-    kontainer.pintu.forEach(({ e, s }) => { e.rotation.y = s * (1 - tutup) * -2.72; });
+    // Daunnya berayun lewat luar, tidak pernah masuk ke badan kontainer
+    kontainer.pintu.forEach(({ e, s }) => { e.rotation.y = s * (1 - tutup) * 2.35; });
     palang(t, WAKTU.derek1, derek1, Y_BAK, 0, Y_SLOT, Z_SLOT);
     palang(t, WAKTU.derek2, derek2, Y_SLOT, Z_SLOT, Y_BAK, 0);
 

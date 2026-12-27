@@ -56,7 +56,7 @@ const kelihatan = (el, longgar = 200) => {
   let lompat = null; // guliran menuju tautan (#contact dan lainnya)
   let lalu = performance.now(), yLalu = scrollY;
   const batas = () => document.documentElement.scrollHeight - innerHeight;
-  const terkunci = () => document.documentElement.classList.contains("sedang-intro") || document.querySelector("dialog[open]");
+  const terkunci = () => document.documentElement.matches(".sedang-intro, .menu-buka") || document.querySelector("dialog[open]");
 
   if (!TANPA_ANIMASI && BISA_HOVER) {
     addEventListener("wheel", (e) => {
@@ -81,7 +81,9 @@ const kelihatan = (el, longgar = 200) => {
     const el = document.querySelector(a.hash);
     if (!el) return;
     e.preventDefault();
-    const ke = Math.min(batas(), el.getBoundingClientRect().top + scrollY);
+    // data-masuk: bagian yang isinya muncul bertahap dituju sampai isinya terlihat
+    const masuk = (parseFloat(el.dataset.masuk) || 0) * Math.max(0, el.offsetHeight - innerHeight);
+    const ke = Math.min(batas(), el.getBoundingClientRect().top + scrollY + masuk);
     lompat = { dari: scrollY, ke, awal: performance.now(), lama: 1100 + Math.min(1100, Math.abs(ke - scrollY) / 9) };
     mengejar = false;
     history.replaceState(null, "", a.hash === "#top" ? " " : a.hash);
@@ -110,7 +112,7 @@ const kelihatan = (el, longgar = 200) => {
     if (lompat) {
       const t = jepit((kini - lompat.awal) / lompat.lama);
       scrollTo({ top: lompat.dari + (lompat.ke - lompat.dari) * lembut(t), behavior: "instant" });
-      if (t >= 1) lompat = null;
+      if (t >= 1) { lompat = null; yLalu = scrollY; }
     } else if (mengejar) {
       pos += (tujuan - pos) * susul(0.105, dt);
       if (Math.abs(tujuan - pos) < 0.4) { pos = tujuan; mengejar = false; }
@@ -124,8 +126,7 @@ const kelihatan = (el, longgar = 200) => {
     if (Math.abs(gulir.laju) < 0.01) gulir.laju = 0;
 
     // Kepala halaman bersembunyi saat turun dan kembali saat naik
-    arah = beda > 0.5 ? 1 : beda < -0.5 ? -1 : arah;
-    kepala.classList.toggle("padat", gulir.y > gulir.tinggi * 1.3);
+    arah = lompat ? -1 : beda > 0.5 ? 1 : beda < -0.5 ? -1 : arah; // setelah menu diklik, menunya tetap tampil
     kepala.classList.toggle("sembunyi", arah > 0 && gulir.y > gulir.tinggi);
 
     awasi(dt);

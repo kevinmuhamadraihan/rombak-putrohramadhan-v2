@@ -28,7 +28,7 @@ if (!TANPA_ANIMASI) {
   };
 
   let kain = [], rapat = 1, L = 0, T = 0, gantung = 0, mulai = 0;
-  const kursor = { x: -999, y: 0, vx: 0 };
+  const kursor = { x: -999, y: 0, dx: 0, vx: 0 }; // dx: geseran sejak gambar terakhir
 
   const susun = () => {
     const r = panggung.getBoundingClientRect();
@@ -62,7 +62,7 @@ if (!TANPA_ANIMASI) {
   ["pointerleave", "pointercancel"].forEach((n) => hero.addEventListener(n, () => { kursor.x = -999; }));
   hero.addEventListener("pointermove", (e) => {
     const x = e.clientX;
-    if (kursor.x > -900) kursor.vx = kursor.vx * 0.5 + (x - kursor.x) * 0.5;
+    if (kursor.x > -900) kursor.dx += x - kursor.x;
     kursor.x = x;
     kursor.y = e.clientY; // panggungnya menempel di atas layar
   }, { passive: true });
@@ -75,8 +75,8 @@ if (!TANPA_ANIMASI) {
       const kiri = u[Math.max(0, i - 1)], kanan = u[Math.min(n, i + 1)];
       v[i] += (-0.011 * u[i] + 0.2 * (kiri + kanan - 2 * u[i])) * langkah;
       if (dalam) {
-        const d = (cx - (i / n) * k.w) / (k.w * 0.17);
-        v[i] += Math.max(-26, Math.min(26, kursor.vx)) * 0.085 * Math.exp(-d * d) * (0.35 + f) * langkah;
+        const d = (cx - (i / n) * k.w) / (k.w * 0.3); // lebar, supaya badan modelnya tidak tergencet
+        v[i] += Math.max(-24, Math.min(24, kursor.vx)) * 0.04 * Math.exp(-d * d) * (0.35 + f) * langkah;
       }
       v[i] *= 0.968 ** langkah;
     }
@@ -89,18 +89,20 @@ if (!TANPA_ANIMASI) {
     const cw = k.w / n, tinggi = k.h * buka;
     const angin = 1 + Math.min(2.2, Math.abs(gulir.laju) * 0.035);
     const A = Math.min(k.w * 0.036, 13) * angin;
+    // Dorongan mouse melunak menjelang batasnya, jadi irisan tidak pernah terlipat
+    const batas = k.w * 0.075, dorong = (i) => batas * Math.tanh(u[i] * 1.5 / batas);
 
     // a. Letak semua titik temu irisan
     for (let i = 0; i <= n; i++) {
-      const a = (i / n) * 6.2832;
+      const a = (i / n) * 6.2832, geser = dorong(i);
       for (let j = 0; j <= RUAS; j++) {
         const f = j / RUAS, kuat = f ** 1.25;
         const g = i * (RUAS + 1) + j;
         const besar = Math.sin(a * 0.9 + f * 2.4 - t * 1.05 + k.fase);
         const kecil = Math.sin(a * 2.7 - f * 2.8 + t * 1.55 + k.fase * 2);
         const lipat = Math.sin(a * 4.1 + f * 1.1 + k.fase * 3);
-        px[g] = k.x + i * cw + kuat * (A * besar + A * 0.4 * kecil + u[i] * 1.5) + (0.35 + f) * lipat * 1.6;
-        py[g] = k.y + tinggi * f + kuat * (A * 0.42 * Math.cos(a * 0.9 + f * 2 - t * 1.05 + k.fase) + lipat * 2 - Math.abs(u[i]) * 0.16);
+        px[g] = k.x + i * cw + kuat * (A * besar + A * 0.4 * kecil + geser) + (0.35 + f) * lipat * 1.6;
+        py[g] = k.y + tinggi * f + kuat * (A * 0.42 * Math.cos(a * 0.9 + f * 2 - t * 1.05 + k.fase) + lipat * 2 - Math.abs(geser) * 0.11);
       }
     }
 
@@ -109,7 +111,6 @@ if (!TANPA_ANIMASI) {
     const cwAsli = Math.min(iw, ih * rasio), chAsli = Math.min(ih, iw / rasio);
     const sx0 = (iw - cwAsli) / 2, bagian = Math.min(1, buka);
     const sy0 = (ih - chAsli) * 0.3 + chAsli * (1 - bagian), sh = chAsli * bagian / RUAS, sw = cwAsli / n;
-    const lebih = 0.9 / cw, lebihY = 0.8 / (tinggi / RUAS);
 
     for (let i = 0; i < n; i++) {
       for (let j = 0; j < RUAS; j++) {
@@ -119,7 +120,11 @@ if (!TANPA_ANIMASI) {
         const bx = px[g + 1] - x, by = py[g + 1] - y;   // arah ke bawah
         ctx.setTransform(lx * rapat, ly * rapat, bx * rapat, by * rapat, x * rapat, y * rapat);
         ctx.globalAlpha = 1;
-        ctx.drawImage(img, sx0 + i * sw, sy0 + j * sh, sw, sh, 0, 0, 1 + lebih, 1 + lebihY);
+        // Tiap irisan dilebihkan sebesar celah ke tetangganya, termasuk saat
+        // kemiringannya berbeda. Fotonya ikut dilebihkan supaya tetap sambung.
+        const celahX = px[h + 1] - px[h] - bx, celahY = py[h + 1] - py[g + 1] - ly;
+        const p = 1 + (0.9 + Math.max(0, celahX)) / Math.max(1, lx), q = 1 + (0.9 + Math.max(0, celahY)) / Math.max(1, by);
+        ctx.drawImage(img, sx0 + i * sw, sy0 + j * sh, sw * p, sh * q, 0, 0, p, q);
       }
     }
 
@@ -244,6 +249,8 @@ if (!TANPA_ANIMASI) {
     // Bunga About sudah mulai mekar di belakang kain
     bunga.style.opacity = halus(jepit((gulir.y / jalan - 0.3) / 0.7)).toFixed(3);
 
+    if (langkah > 0) kursor.vx += (kursor.dx / langkah - kursor.vx) * 0.5;
+    kursor.dx = 0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     kain.forEach((k, i) => {

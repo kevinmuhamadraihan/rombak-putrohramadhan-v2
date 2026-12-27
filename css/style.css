@@ -59,6 +59,11 @@ html {
   background: var(--hitam);
 }
 
+/* Tanpa guliran halus, tautan menu berhenti sedikit di bawah kepala halaman */
+html:not(.siap) {
+  scroll-padding-top: 6rem;
+}
+
 body {
   margin: 0;
   background: var(--hitam);
@@ -192,8 +197,8 @@ footer {
 nav {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 3vw, 3rem);
-  font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+  gap: clamp(1.25rem, 2.3vw, 2.75rem);
+  font-size: clamp(1.0625rem, 1.35vw, 1.375rem);
   letter-spacing: -0.01em;
 }
 
@@ -214,14 +219,106 @@ nav a {
   }
 }
 
-@media (max-width: 360px) {
-  nav {
-    gap: 0.75rem;
-    font-size: 1rem;
+/* Menu HP dan tablet: tombol dua garis yang membuka satu layar penuh.
+   Kelas .bermenu dipasang js/menu.js, jadi tanpa JavaScript semua tautan
+   tetap terlihat di bawah logo. */
+.menu-tombol {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .kepala:not(.bermenu) {
+    flex-wrap: wrap;
   }
 
-  .menu-kontak {
-    padding: 0.5em 1em;
+  .kepala:not(.bermenu) nav {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .bermenu .logo,
+  .bermenu .menu-tombol {
+    position: relative;
+    z-index: 1;
+  }
+
+  .bermenu .menu-tombol {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+    margin-right: -0.6rem;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .menu-tombol::before,
+  .menu-tombol::after {
+    content: "";
+    position: absolute;
+    left: 0.6rem;
+    right: 0.6rem;
+    top: calc(50% - 1px);
+    height: 2px;
+    background: currentColor;
+    translate: 0 -0.28rem;
+    transition: translate 0.5s var(--halus), rotate 0.5s var(--halus);
+  }
+
+  .menu-tombol::after {
+    translate: 0 0.28rem;
+  }
+
+  .menu-tombol[aria-expanded="true"]::before {
+    translate: 0 0;
+    rotate: 45deg;
+  }
+
+  .menu-tombol[aria-expanded="true"]::after {
+    translate: 0 0;
+    rotate: -45deg;
+  }
+
+  .bermenu nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100svh;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    padding: 4.5rem var(--tepi) 1rem;
+    overflow-y: auto;
+    background: var(--hitam) var(--motif-gelap) center top / var(--lebar-motif) repeat-y;
+    font-size: min(3.5rem, 12vw, 9svh);
+    font-weight: 350;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    visibility: hidden;
+    clip-path: inset(0 0 100%);
+    transition: clip-path 0.7s var(--halus), visibility 0s 0.7s;
+  }
+
+  .menu-buka .bermenu nav {
+    visibility: visible;
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+
+  .bermenu nav a {
+    padding: 0.24em 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .menu-buka {
+    overflow: hidden;
+  }
+
+  .menu-buka .kepala {
+    background: none;
   }
 }
 

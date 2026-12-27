@@ -16,6 +16,7 @@
   js/pustaka/    : three.js, mesin 3D untuk film pembuka
   js/tenun.js    : pemutar pembuka, intro cadangan, dan outro
   js/gulir.js    : guliran halus, dipakai semua adegan
+  js/menu.js     : menu dan penanda bagian yang sedang dibaca
   js/hero.js     : empat foto yang menjadi kain
   js/adegan.js   : About, galeri menyamping, tiga panel, video, klien
   js/putaran.js  : panggung 3D New Collection
@@ -39,6 +40,7 @@
   <link rel="stylesheet" href="css/intro-outro.css">
   <script src="js/tenun.js" defer></script>
   <script src="js/gulir.js" defer></script>
+  <script src="js/menu.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/hero.js" defer></script>
   <script src="js/adegan.js" defer></script>
@@ -64,8 +66,13 @@
       <img src="https://putrohramadhan.com/_assets/media/d31f75f8b68b8505b672841ac2a2a07f.png" width="800" height="800" alt="">
       <img src="https://putrohramadhan.com/_assets/media/d979567adcaf6c9fb7bb8a7657a17dca.png" width="800" height="114" alt="">
     </a>
-    <nav aria-label="Main">
-      <a class="menu-koleksi" href="#new-collection"><em>New</em> Collection</a>
+    <button class="menu-tombol" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
+    <nav id="menu" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#design">Design</a>
+      <a href="#new-collection"><em>New</em> Collection</a>
+      <a href="#clients">Clients</a>
       <a class="menu-kontak" href="#contact">Contact us</a>
     </nav>
   </header>
@@ -112,7 +119,7 @@
     </section>
 
     <!-- 2. ABOUT: berhenti di layar sementara katanya menyala -->
-    <section id="about" class="about gelap">
+    <section id="about" data-masuk="0.62" class="about gelap">
       <div class="panggung">
         <div class="about-bunga" aria-hidden="true"></div>
         <h2>About</h2>

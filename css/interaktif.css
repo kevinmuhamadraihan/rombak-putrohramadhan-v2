@@ -185,13 +185,23 @@
   color: var(--hitam);
 }
 
-.menu-koleksi {
+/* Garis benang di bawah menu. Ujungnya kotak, seperti jahitan motif. */
+nav a:not(.menu-kontak) {
   background: linear-gradient(var(--emas), var(--emas)) 0 100% / 0 2px no-repeat;
-  transition: background-size 0.6s var(--halus);
+  transition: background-size 0.6s var(--halus), color 0.3s;
 }
 
-.menu-koleksi:hover {
+nav a:not(.menu-kontak):hover,
+nav a:not(.menu-kontak)[aria-current] {
   background-size: 100% 2px;
+}
+
+nav a[aria-current] {
+  color: var(--emas-muda);
+}
+
+nav .menu-kontak[aria-current]:not(:hover) {
+  border-color: var(--emas);
 }
 
 .siap .kontak address > * {
