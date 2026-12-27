@@ -1,0 +1,278 @@
+/* ==================================================================
+   Salinan tampilan putrohramadhan.com (versi Canva)
+
+   Daftar isi:
+   1. Font          4. Tulisan
+   2. Dasar         5. Foto, video, dan ikon
+   3. Lembar        6. Gerakan muncul
+   ================================================================== */
+
+/* 1. FONT ========================================================== */
+/* Situs asli memakai TT Ramillas dan TT Interphases, font komersial.
+   Kalau brand punya lisensi web-nya, simpan filenya di folder fonts/
+   lalu ganti nama file di src dan hapus baris size-adjust.
+   Sementara itu dipakai Newsreader dan Onest, yang paling mirip.
+   size-adjust menyamakan lebar hurufnya dengan font asli. */
+@font-face {
+  font-family: "Judul";
+  src: url("../fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  size-adjust: 99%;
+}
+
+@font-face {
+  font-family: "Judul";
+  src: url("../fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  size-adjust: 99%;
+}
+
+@font-face {
+  font-family: "Teks";
+  src: url("../fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  size-adjust: 108%;
+}
+
+@font-face {
+  font-family: "Teks";
+  src: url("../fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  size-adjust: 108%;
+}
+
+@font-face {
+  font-family: "Kontak";
+  src: url("../fonts/onest.woff2") format("woff2");
+  font-weight: 100 900;
+  size-adjust: 94.5%;
+}
+
+/* 2. DASAR ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* --u adalah satu satuan kanvas Canva. Lebar kanvasnya 1366, jadi
+   77 satuan dari kiri ditulis calc(var(--u) * 77). Semuanya ikut
+   membesar dan mengecil bersama lebar layar, termasuk di HP. */
+:root {
+  --u: calc(100cqw / 1366);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+body {
+  margin: 0;
+  container-type: inline-size; /* acuan satuan cqw */
+  background: #ffffff;
+  color: #191919;
+}
+
+img,
+video {
+  display: block;
+  max-width: none;
+  height: auto;
+}
+
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* 3. LEMBAR ======================================================== */
+/* Satu lembar = satu halaman Canva, 1366 x 768 */
+.lembar {
+  position: relative;
+  height: calc(var(--u) * 768);
+  overflow: hidden;
+  background-position: center top;
+  background-size: calc(var(--u) * 1540);
+  background-repeat: no-repeat;
+}
+
+/* Gambar motif untuk latar putih aslinya gelap, di Canva dibuat transparan */
+.terang::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("https://putrohramadhan.com/_assets/media/788a061a3becd0aa71c7d3f372ce81d9.png") center top / calc(var(--u) * 1540) no-repeat;
+  opacity: 0.15;
+}
+
+.gelap,
+.hero::before {
+  background-color: #000000;
+  background-image: url("https://putrohramadhan.com/_assets/media/f6b702b96c1eefe3f1fb71a620ed29f0.png");
+  color: #ffffff;
+}
+
+/* Satu gambar motif dipakai dua lembar. Lembar kedua memakai separuh bawahnya. */
+.lanjutan,
+.lanjutan::before {
+  background-position-y: calc(var(--u) * -769);
+}
+
+/* Di hero, motif gelap baru mulai 200 satuan dari atas */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * 200) 0 0;
+  background-position: center calc(var(--u) * -200);
+  background-size: calc(var(--u) * 1540);
+}
+
+.taruh {
+  position: absolute;
+  left: calc(var(--u) * var(--x));
+  top: calc(var(--u) * var(--y));
+  width: calc(var(--u) * var(--w));
+  height: calc(var(--u) * var(--h));
+}
+
+img.taruh {
+  height: auto;
+}
+
+/* 4. TULISAN ======================================================= */
+h2,
+p,
+address,
+.menu-koleksi {
+  white-space: nowrap;
+}
+
+/* margin-top dan letter-spacing disetel supaya letak dan lebar tulisan
+   sama dengan aslinya walaupun hurufnya bukan TT Ramillas */
+h2 {
+  margin-top: calc(var(--u) * 9);
+  font: 400 calc(var(--u) * 85.33)/calc(var(--u) * 102) "Judul", Georgia, serif;
+  letter-spacing: -0.018em;
+}
+
+#page-0 h2 {
+  margin-left: calc(var(--u) * 5.4);
+  letter-spacing: -0.036em;
+}
+
+.judul-about {
+  margin-top: calc(var(--u) * 6);
+  font-size: calc(var(--u) * 64);
+  line-height: calc(var(--u) * 77);
+  letter-spacing: -0.023em;
+}
+
+.judul-klien {
+  font-size: calc(var(--u) * 96);
+  line-height: calc(var(--u) * 115);
+  letter-spacing: -0.01em;
+}
+
+.judul-kontak {
+  letter-spacing: -0.012em;
+}
+
+p {
+  margin-top: calc(var(--u) * -2);
+  font: 500 calc(var(--u) * 24)/calc(var(--u) * 33) "Teks", Georgia, serif;
+  letter-spacing: 0.005em;
+}
+
+address {
+  margin-top: calc(var(--u) * -2);
+  font: 460 calc(var(--u) * 24)/calc(var(--u) * 33) "Kontak", system-ui, sans-serif;
+}
+
+.menu-koleksi,
+.menu-kontak {
+  color: #000000;
+  font: 450 calc(var(--u) * 27.2)/calc(var(--u) * 34) "Teks", Georgia, serif;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.menu-kontak {
+  display: grid;
+  place-items: center;
+  border: calc(var(--u) * 2.2) solid #191919;
+  border-radius: 99px;
+  color: #191919;
+  letter-spacing: 0.012em;
+}
+
+/* 5. FOTO, VIDEO, DAN IKON ========================================= */
+li {
+  overflow: hidden;
+}
+
+li img {
+  position: absolute;
+  left: calc(var(--u) * var(--il, 0));
+  top: calc(var(--u) * var(--it, 0));
+  width: calc(var(--u) * var(--iw));
+  min-height: 100%;
+}
+
+video {
+  object-fit: cover;
+}
+
+a img {
+  width: 100%;
+}
+
+/* Ikon peta dan Instagram aslinya hitam, dibalik menjadi putih */
+.putihkan {
+  filter: invert(1);
+}
+
+/* File ikon WhatsApp memuat tulisan di bawahnya; yang tampil lambangnya saja */
+.ikon-wa {
+  overflow: hidden;
+}
+
+.ikon-wa img {
+  position: absolute;
+  left: calc(var(--u) * -39);
+  width: calc(var(--u) * 126);
+}
+
+/* 6. GERAKAN MUNCUL ================================================ */
+/* Kelas .siap dan .tampak dipasang js/main.js */
+@media (prefers-reduced-motion: no-preference) {
+  .siap [data-gerak] {
+    opacity: 0;
+    transition: opacity var(--lama) cubic-bezier(0.5, 1, 0.89, 1) var(--tunda, 0s),
+      translate var(--lama) cubic-bezier(0.5, 1, 0.89, 1) var(--tunda, 0s);
+  }
+
+  .siap [data-gerak="kiri"] { translate: calc(var(--u) * -102) 0; }
+  .siap [data-gerak="atas"] { translate: 0 calc(var(--u) * -102); }
+  .siap [data-gerak="bawah"] { translate: 0 calc(var(--u) * 102); }
+
+  .siap .tampak [data-gerak] {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
